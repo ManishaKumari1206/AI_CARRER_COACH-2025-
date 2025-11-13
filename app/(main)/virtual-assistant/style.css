@@ -1,0 +1,156 @@
+.app-container {
+  @apply flex flex-col items-center min-h-screen bg-gray-800 text-white p-4 pt-4 md:pt-8;
+}
+
+.back-link-wrapper {
+  @apply w-full max-w-xl mb-4;
+}
+
+.back-link {
+  @apply inline-flex items-center text-xl font-semibold text-gray-300 hover:text-white underline transition-colors -ml-1;
+}
+
+.back-link-icon {
+  @apply w-6 h-6 mr-2;
+}
+
+/* --- Main Card --- */
+.main-card {
+  @apply w-full max-w-xl bg-gray-700 shadow-2xl rounded-xl p-6 md:p-8 border border-gray-800;
+}
+
+.main-heading {
+  @apply text-4xl font-extrabold text-center text-gray-950 mb-1 mt-4 tracking-tight;
+}
+
+.sub-heading {
+  @apply text-center text-xl font-extrabold text-gray-950 mb-6;
+}
+
+/* --- Chat Log --- */
+.chat-log {
+  @apply h-96 overflow-y-auto border border-gray-600 rounded-xl p-4 mb-6 space-y-4 bg-gray-900 shadow-inner;
+}
+
+/* --- Chat Bubbles --- */
+.chat-bubble-wrapper {
+  @apply flex;
+}
+.chat-bubble-wrapper.role-user {
+  @apply justify-end;
+}
+.chat-bubble-wrapper.role-ai {
+  @apply justify-start;
+}
+
+.chat-bubble {
+  @apply p-4 rounded-xl max-w-xs md:max-w-md shadow-lg break-words transition-all duration-300;
+}
+
+/* User-specific bubble styles */
+.role-user .chat-bubble {
+  @apply bg-cyan-600 text-white rounded-br-none;
+}
+.role-user .chat-bubble-icon {
+  @apply w-4 h-4 text-white;
+}
+.role-user .chat-bubble-name {
+  @apply font-semibold text-sm text-white;
+}
+
+/* AI-specific bubble styles */
+.role-ai .chat-bubble {
+  @apply bg-white text-gray-900 rounded-tl-none;
+}
+.role-ai .chat-bubble-icon {
+  @apply w-4 h-4 text-cyan-600;
+}
+.role-ai .chat-bubble-name {
+  @apply font-semibold text-sm text-gray-700;
+}
+
+.chat-bubble-header {
+  @apply flex items-center space-x-2 mb-1;
+}
+
+.chat-bubble-text {
+  @apply text-base mt-1;
+}
+
+/* Thinking/Loading Bubble */
+.thinking-bubble {
+  /* Inherits .chat-bubble and .role-ai styles */
+  @apply p-3; /* Overrides default p-4 for a tighter look */
+}
+
+.thinking-icon {
+  @apply w-5 h-5 animate-spin inline-block mr-2 text-cyan-500;
+}
+
+.thinking-text {
+  @apply text-sm;
+}
+
+
+/* --- Controls: Status & Mic Button --- */
+.controls-container {
+  @apply flex flex-col items-center;
+}
+
+.status-wrapper {
+  @apply w-full text-center mb-4 min-h-[30px] flex items-center justify-center;
+}
+
+/* Transcript (when listening) */
+.transcript-display {
+  @apply p-2 rounded-lg bg-cyan-700 text-white font-semibold shadow-md;
+}
+.transcript-text {
+  @apply font-bold;
+}
+
+/* Status Message (idle, error, warning) */
+.status-message {
+  @apply p-2 rounded-lg;
+}
+.status-message.status-idle {
+  @apply text-gray-950 bg-gray-300;
+}
+.status-message.status-error {
+  @apply bg-red-800 text-white;
+}
+.status-message.status-warning {
+  @apply bg-yellow-700 text-white;
+}
+
+.status-text {
+  @apply text-sm;
+}
+
+/* Microphone Button */
+.mic-button {
+  @apply w-20 h-20 rounded-full shadow-xl transition-all duration-300 transform 
+         flex items-center justify-center 
+         focus:outline-none focus:ring-4;
+  
+  /* Idle state styles */
+  @apply bg-cyan-600 hover:bg-cyan-700 ring-cyan-500 ring-opacity-50;
+}
+
+.mic-button.listening {
+  /* Listening state styles */
+  @apply bg-red-600 hover:bg-red-700 ring-red-500 ring-opacity-50 scale-110;
+}
+
+.mic-button:disabled {
+  /* Disabled (isThinking) state styles */
+  @apply opacity-50 cursor-not-allowed;
+}
+
+.mic-icon {
+  @apply w-10 h-10 text-white;
+}
+
+.mic-icon.listening {
+  @apply fill-current;
+}
